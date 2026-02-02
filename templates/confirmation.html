@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation - Health Care AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .container {
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: #1877f2;
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #166fe5;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="container">
+            <h1>{{ message }}</h1>
+            <p>You will be redirected shortly.</p>
+            <a href="/" class="btn-primary">Continue to App</a>
+        </div>
+    </div>
+    <script>
+        setTimeout(() => {
+            window.location.href = "/";
+        }, 3000);
+    </script>
+</body>
+</html>

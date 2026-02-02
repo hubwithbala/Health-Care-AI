@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Health Care AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="main-container">
+        <div class="container">
+            <h1>Profile Settings</h1>
+            <p>Update your personal details below</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }}" style="margin-bottom: 20px;">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/update_settings">
+                <input type="text" name="name" placeholder="Full Name" value="{{ current_user.name }}" required>
+                
+                <input type="number" name="age" placeholder="Age" value="{{ current_user.age }}" required>
+                
+                <input type="number" step="0.1" name="height" placeholder="Height (cm)" value="{{ current_user.height or '' }}">
+                
+                <input type="number" step="0.1" name="weight" placeholder="Weight (kg)" value="{{ current_user.weight or '' }}">
+                
+                <textarea name="medical_records" placeholder="Medical Records (e.g., allergies, conditions)" rows="5">{{ current_user.medical_records or '' }}</textarea>
+                
+                <button type="submit" class="btn-primary">Update Settings</button>
+            </form>
+            
+            <p style="margin-top: 20px;">
+                <a href="/" style="color: #6c757d; text-decoration: none; font-weight: 600;">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

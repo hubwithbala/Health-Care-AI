@@ -1,0 +1,8 @@
+uv sync
+uv run main.py 
+then press ctrl+c 
+open settings.py and change ollama ip 192.168.29.113 number to the ip of laptop which you have ollama installed in 
+NOTE: to find ip type "ipconfig"
+uv run main.py
+
+now open https://ip_of_system_which_you_are_running_server_from:5001

@@ -1,0 +1,21 @@
+[project]
+name = "bala-hackathon-impactx2-0"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "email-validator>=2.3.0",
+    "flask>=3.1.2",
+    "flask-login>=0.6.3",
+    "flask-migrate>=4.1.0",
+    "flask-sqlalchemy>=3.1.1",
+    "ollama>=0.6.1",
+    "plyer>=2.1.0",
+    "pymongo>=4.16.0",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+]
+
+[tool.setuptools]
+py-modules = ["main"]

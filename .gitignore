@@ -1,0 +1,11 @@
+# Security and Secrets
+*.pem
+key.pem
+cert.pem
+
+# Database
+*.sqlite
+instance/
+
+# OS generated files
+.DS_Store

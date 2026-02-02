@@ -1,0 +1,211 @@
+/* General styles */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    padding-top: 80px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- TOP NAV (Kept from previous update) --- */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.nav-left { display: flex; gap: 15px; flex: 1; }
+.nav-center { flex: 1; display: flex; justify-content: center; }
+.nav-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+
+.nav-btn {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+.nav-btn:hover { background-color: #e4e6eb; color: #1877f2; }
+
+.welcome-badge {
+    background: linear-gradient(45deg, #1877f2, #3b5998);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+}
+
+/* --- FORM & CONTAINER --- */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px; /* Slightly tighter for login forms */
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+h1 { color: #1c1e21; margin-bottom: 20px; font-weight: 700; }
+p { color: #606770; margin-bottom: 30px; }
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #f0f2f5;
+    margin-bottom: 15px;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #1877f2;
+    background-color: #fff;
+}
+
+/* --- BUTTON STYLES --- */
+button { cursor: pointer; border: none; font-family: inherit; }
+
+/* The generic Primary Button (Login, Signup, Analyze) */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1877f2 0%, #0056b3 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(24, 119, 242, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Specific styling for the Analyze Button to make it stand out more */
+#analyze-button {
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+    font-size: 20px; /* Larger text */
+    padding: 20px;   /* Larger hit area */
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+}
+#analyze-button:hover {
+    box-shadow: 0 6px 25px rgba(0, 114, 255, 0.5);
+}
+
+/* SOS Button */
+.sos-button {
+    background-color: #fa3e3e;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(250, 62, 62, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+}
+.sos-button:hover { transform: scale(1.05); background-color: #d63030; }
+
+/* --- RESULTS & MAP --- */
+#results {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    text-align: left;
+    border-left: 5px solid #1877f2;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.map-container {
+    height: 400px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 2px solid #eee;
+    overflow: hidden;
+}
+
+/* --- THEME TOGGLE --- */
+.theme-switch-wrapper { display: flex; align-items: center; gap: 8px; }
+.theme-icon { font-size: 14px; color: #666; }
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #2196F3; }
+input:focus + .slider { box-shadow: 0 0 1px #2196F3; }
+input:checked + .slider:before { transform: translateX(24px); }
+
+/* --- DARK MODE --- */
+body.dark-mode { background-color: #121212; color: #e4e6eb; }
+body.dark-mode .top-nav { background-color: rgba(30, 30, 30, 0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+body.dark-mode .container { background-color: #242526; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+body.dark-mode h1 { color: #e4e6eb; }
+body.dark-mode input, body.dark-mode textarea { background-color: #3a3b3c; border-color: #3e4042; color: #e4e6eb; }
+body.dark-mode input:focus, body.dark-mode textarea:focus { background-color: #4e4f50; border-color: #4599ff; }
+body.dark-mode #results { background-color: #2a2a2a; border-left-color: #4599ff; color: #e4e6eb; }
+body.dark-mode .map-container { border-color: #444; }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color: #fff; margin: 20% auto; padding: 25px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; color: #333; }
+.close-button { float: right; font-size: 28px; cursor: pointer; }
+.modal-buttons { margin-top: 20px; display: flex; justify-content: center; gap: 10px; }
+.btn-secondary { background-color: #6c757d; padding: 10px 20px; border-radius: 8px; color: white; }
+.btn-danger { background-color: #dc3545; padding: 10px 20px; border-radius: 8px; color: white; }
